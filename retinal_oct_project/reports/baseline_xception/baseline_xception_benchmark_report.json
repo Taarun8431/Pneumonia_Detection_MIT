@@ -1,0 +1,300 @@
+{
+  "run_name": "baseline_xception",
+  "model_name": "xception",
+  "temperature": 0.7281615734100342,
+  "test_samples": 2797,
+  "accuracy_with_95ci": {
+    "point": 0.9721129781909188,
+    "ci_low": 0.9656775116195924,
+    "ci_high": 0.9778423310690025
+  },
+  "macro_f1_with_95ci": {
+    "point": 0.9720660675676693,
+    "ci_low": 0.9657002396641906,
+    "ci_high": 0.9778685424822458
+  },
+  "metrics": {
+    "accuracy": 0.9721129781909188,
+    "macro_precision": 0.9724144217551401,
+    "macro_recall": 0.9720906672124436,
+    "macro_specificity": 0.9960168855888629,
+    "macro_f1": 0.9720660675676693,
+    "weighted_f1": 0.9720951560997613,
+    "cohen_kappa": 0.9681291743848351,
+    "mcc": 0.9681846193422565,
+    "macro_roc_auc_ovr": 0.9978641255013643,
+    "weighted_roc_auc_ovr": 0.9978662922176367,
+    "macro_pr_auc": 0.9886071439535502,
+    "confusion_matrix": [
+      [
+        350,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        323,
+        0,
+        9,
+        0,
+        18,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        350,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        5,
+        0,
+        328,
+        0,
+        3,
+        0,
+        13
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        350,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        8,
+        0,
+        1,
+        0,
+        325,
+        0,
+        15
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        350,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        5,
+        0,
+        343
+      ]
+    ],
+    "per_class": {
+      "AMD": {
+        "precision": 1.0,
+        "recall_sensitivity": 1.0,
+        "specificity": 1.0,
+        "f1_score": 1.0,
+        "support": 350,
+        "roc_auc_ovr": 1.0,
+        "pr_auc": 0.9999999999999999
+      },
+      "CNV": {
+        "precision": 0.9613095238095238,
+        "recall_sensitivity": 0.9228571428571428,
+        "specificity": 0.9946873722926032,
+        "f1_score": 0.9416909620991254,
+        "support": 350,
+        "roc_auc_ovr": 0.9953809329207776,
+        "pr_auc": 0.9777967860756097
+      },
+      "CSR": {
+        "precision": 1.0,
+        "recall_sensitivity": 1.0,
+        "specificity": 1.0,
+        "f1_score": 1.0,
+        "support": 350,
+        "roc_auc_ovr": 1.0,
+        "pr_auc": 0.9999999999999999
+      },
+      "DME": {
+        "precision": 0.967551622418879,
+        "recall_sensitivity": 0.9398280802292264,
+        "specificity": 0.9955065359477124,
+        "f1_score": 0.9534883720930233,
+        "support": 349,
+        "roc_auc_ovr": 0.996600932636665,
+        "pr_auc": 0.9812126435927576
+      },
+      "DR": {
+        "precision": 1.0,
+        "recall_sensitivity": 1.0,
+        "specificity": 1.0,
+        "f1_score": 1.0,
+        "support": 350,
+        "roc_auc_ovr": 1.0,
+        "pr_auc": 0.9999999999999999
+      },
+      "DRUSEN": {
+        "precision": 0.9259259259259259,
+        "recall_sensitivity": 0.9312320916905444,
+        "specificity": 0.9893790849673203,
+        "f1_score": 0.9285714285714286,
+        "support": 349,
+        "roc_auc_ovr": 0.9923345412663632,
+        "pr_auc": 0.9649830258189891
+      },
+      "MH": {
+        "precision": 1.0,
+        "recall_sensitivity": 1.0,
+        "specificity": 1.0,
+        "f1_score": 1.0,
+        "support": 350,
+        "roc_auc_ovr": 1.0,
+        "pr_auc": 0.9999999999999999
+      },
+      "NORMAL": {
+        "precision": 0.9245283018867925,
+        "recall_sensitivity": 0.9828080229226361,
+        "specificity": 0.988562091503268,
+        "f1_score": 0.9527777777777777,
+        "support": 349,
+        "roc_auc_ovr": 0.9985965971871078,
+        "pr_auc": 0.9848646961410463
+      }
+    }
+  },
+  "calibration_before": {
+    "ece": 0.040965988843152015,
+    "mce": 0.3014587163925171,
+    "brier_score": 0.04430308623347182,
+    "nll": 0.12356926500797272
+  },
+  "calibration_after": {
+    "ece": 0.00967480192706121,
+    "mce": 0.4323509250368391,
+    "brier_score": 0.0440954525157584,
+    "nll": 0.0987313836812973
+  },
+  "clinical_penalty": {
+    "total_penalty_points": 633,
+    "average_penalty_per_scan": 0.22631390775831248,
+    "tier_confusion_matrix": [
+      [
+        323,
+        9,
+        18,
+        0
+      ],
+      [
+        5,
+        328,
+        3,
+        13
+      ],
+      [
+        8,
+        1,
+        1725,
+        15
+      ],
+      [
+        0,
+        1,
+        5,
+        343
+      ]
+    ],
+    "tier_labels": [
+      "Urgent",
+      "Semi-Urgent",
+      "Routine",
+      "Observation"
+    ]
+  },
+  "mcnemar_vs_baseline": {
+    "n_model_a_only_correct": 27,
+    "n_model_b_only_correct": 28,
+    "discordant_pairs": 55,
+    "p_value": 1.0,
+    "significant_at_0_05": false
+  },
+  "profiler": {
+    "total_parameters": 20823344,
+    "trainable_parameters": 20823344,
+    "mean_latency_ms": 16.78538399937679,
+    "std_latency_ms": 0.5494048408643597,
+    "p50_latency_ms": 16.644899995299056,
+    "p95_latency_ms": 17.74430999539618,
+    "p99_latency_ms": 18.57058100096765,
+    "throughput_fps": 59.575640333109334,
+    "peak_vram_mb": 190.03076171875
+  },
+  "stress_test": {
+    "Clean Baseline": {
+      "accuracy": 0.97,
+      "cnv_urgent_recall": 0.918918918918919,
+      "samples_evaluated": 600
+    },
+    "Speckle Noise (Low sigma=0.03)": {
+      "accuracy": 0.15333333333333332,
+      "cnv_urgent_recall": 0.21621621621621623,
+      "samples_evaluated": 600
+    },
+    "Speckle Noise (Med sigma=0.08)": {
+      "accuracy": 0.125,
+      "cnv_urgent_recall": 0.0,
+      "samples_evaluated": 600
+    },
+    "High Contrast (+20%)": {
+      "accuracy": 0.9716666666666667,
+      "cnv_urgent_recall": 0.918918918918919,
+      "samples_evaluated": 600
+    },
+    "Low Contrast (-20%)": {
+      "accuracy": 0.9683333333333334,
+      "cnv_urgent_recall": 0.918918918918919,
+      "samples_evaluated": 600
+    },
+    "Scan Tilt (+10 deg)": {
+      "accuracy": 0.97,
+      "cnv_urgent_recall": 0.918918918918919,
+      "samples_evaluated": 600
+    },
+    "Scan Tilt (-10 deg)": {
+      "accuracy": 0.975,
+      "cnv_urgent_recall": 0.9324324324324325,
+      "samples_evaluated": 600
+    },
+    "Low-Res Telemedicine (112x112)": {
+      "accuracy": 0.955,
+      "cnv_urgent_recall": 0.918918918918919,
+      "samples_evaluated": 600
+    }
+  },
+  "xai_faithfulness": {
+    "samples_evaluated": 24,
+    "gradcam_mean_deletion_auc": 0.43393590325981163,
+    "gradcam_mean_insertion_auc": 0.7531036459996053,
+    "occlusion_mean_deletion_auc": 0.37432742753687,
+    "occlusion_mean_insertion_auc": 0.6874530426459385
+  }
+}

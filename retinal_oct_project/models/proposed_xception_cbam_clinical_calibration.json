@@ -1,0 +1,17 @@
+{
+  "run_name": "proposed_xception_cbam_clinical",
+  "model_name": "xception_cbam",
+  "optimal_temperature": 0.7082394957542419,
+  "val_before_calibration": {
+    "ece": 0.048553115317336505,
+    "mce": 0.43646755814552307,
+    "brier_score": 0.041525965032220946,
+    "nll": 0.12408323585987091
+  },
+  "val_after_calibration": {
+    "ece": 0.006374997809998997,
+    "mce": 0.46425002813339233,
+    "brier_score": 0.039825686122429475,
+    "nll": 0.09148306399583817
+  }
+}

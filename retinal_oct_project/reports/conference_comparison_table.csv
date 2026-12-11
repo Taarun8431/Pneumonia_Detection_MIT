@@ -1,0 +1,5 @@
+run_name,model_name,accuracy_pct,acc_95ci,macro_f1,macro_roc_auc,cnv_recall_pct,drusen_f1,ece_before,ece_after,brier_after,avg_penalty,p50_ms,peak_vram_mb
+baseline_inception_v3,inception_v3,97.25,"[96.60, 97.82]",0.9724,0.9981,93.43,0.9353,0.0469,0.0081,0.0442,0.206,34.64,194.5
+baseline_xception,xception,97.21,"[96.57, 97.78]",0.9721,0.9979,92.29,0.9286,0.041,0.0097,0.0441,0.226,16.64,190.0
+proposed_calibrated_ensemble,baseline_inception_v3+proposed_xception_cbam_clinical,97.5,"[96.89, 98.07]",0.9749,0.9989,93.43,0.9341,0.0082,0.0082,0.0387,0.192,0.0,0.0
+proposed_xception_cbam_clinical,xception_cbam,97.32,"[96.71, 97.85]",0.9731,0.9983,92.57,0.9345,0.05,0.008,0.042,0.256,17.46,193.4

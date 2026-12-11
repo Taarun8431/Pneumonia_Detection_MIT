@@ -1,0 +1,73 @@
+project:
+  name: "RetinalVision-Calibrated"
+  seed: 42
+  num_classes: 8
+  classes:
+    - AMD
+    - CNV
+    - CSR
+    - DME
+    - DR
+    - DRUSEN
+    - MH
+    - NORMAL
+
+paths:
+  raw_dataset_dir: "c:/Users/Taaru/OneDrive/Desktop/MIT/MAHE DATASET/retinal_oct_c8/raw"
+  clean_dataset_dir: "c:/Users/Taaru/OneDrive/Desktop/MIT/MAHE DATASET/retinal_oct_c8/clean"
+  models_dir: "c:/Users/Taaru/OneDrive/Desktop/MIT/retinal_oct_project/models"
+  reports_dir: "c:/Users/Taaru/OneDrive/Desktop/MIT/retinal_oct_project/reports"
+
+data:
+  image_size: 224
+  inception_size: 299
+  num_workers: 0  # Windows single-process DataLoader avoids spawn RAM exhaustion
+  split_ratios:
+    train: 0.75
+    val: 0.125
+    test: 0.125
+
+augmentation:
+  horizontal_flip_p: 0.5
+  rotation_degrees: 10
+  brightness_jitter: 0.1
+  contrast_jitter: 0.1
+  cutmix_alpha: 0.3
+  mixup_alpha: 0.2
+  mix_prob: 0.5
+  cutmix_switch_prob: 0.5
+
+training:
+  batch_size: 16
+  grad_accum_steps: 2  # Effective batch size = 32
+  learning_rate: 0.0001
+  weight_decay: 0.00001
+  epochs: 50
+  early_stopping_patience: 10
+  use_amp: false  # GTX 1650 (TU117) lacks Tensor Cores; FP32 is ~2.8x faster than FP16 AMP
+  label_smoothing: 0.05
+  clinical_class_weights:
+    AMD: 1.15
+    CNV: 1.50    # Urgent sight-threatening pathology
+    CSR: 1.10
+    DME: 1.35    # Semi-urgent referable edema
+    DR: 1.15
+    DRUSEN: 1.10
+    MH: 1.15
+    NORMAL: 1.00
+
+triage:
+  uncertainty_entropy_threshold: 0.55
+  uncertainty_margin_threshold: 0.20
+  tier_mapping:
+    Urgent: ["CNV"]
+    Semi-Urgent: ["DME"]
+    Routine: ["AMD", "DR", "CSR", "MH", "DRUSEN"]
+    Observation: ["NORMAL"]
+  penalty_matrix:
+    # Rows: True [Urgent, Semi-Urgent, Routine, Observation]
+    # Cols: Pred [Urgent, Semi-Urgent, Routine, Observation]
+    Urgent:      [0, 4, 16, 100]
+    Semi-Urgent: [1, 0, 4, 16]
+    Routine:     [2, 1, 0, 4]
+    Observation: [3, 2, 1, 0]

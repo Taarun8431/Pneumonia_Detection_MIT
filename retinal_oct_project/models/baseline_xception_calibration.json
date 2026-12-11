@@ -1,0 +1,17 @@
+{
+  "run_name": "baseline_xception",
+  "model_name": "xception",
+  "optimal_temperature": 0.7281615734100342,
+  "val_before_calibration": {
+    "ece": 0.041230283794994035,
+    "mce": 0.44946494698524475,
+    "brier_score": 0.04373756913579304,
+    "nll": 0.12258545309305191
+  },
+  "val_after_calibration": {
+    "ece": 0.006790346895640771,
+    "mce": 0.39453792572021484,
+    "brier_score": 0.04259717006081931,
+    "nll": 0.09564705193042755
+  }
+}

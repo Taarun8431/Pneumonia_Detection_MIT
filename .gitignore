@@ -1,20 +1,37 @@
-# Python
+# Python & Bytecode
 __pycache__/
 *.py[cod]
 *$py.class
+.pytest_cache/
 
-# Virtual Environment
+# Environments & Secrets
+.venv/
 venv/
 env/
 .env
-
-# Large Files/Datasets
-datasets/
-models/*.h5
-models/*.keras
-.torchxrayvision/
-temp_image.jpg
-!models/.gitkeep
-
-# Project specific
 .DS_Store
+Thumbs.db
+
+# Datasets & Local Caches
+MAHE DATASET/
+pneumonia_xray_project/datasets/
+.torchxrayvision/
+pneumonia_xray_project/.torchxrayvision/
+retinal_oct_project/.pretrained_cache/
+
+# Large Model Weights
+model/
+*.h5
+*.keras
+retinal_oct_project/models/*.pt
+pneumonia_xray_project/models/*.pt
+
+# Large Raw Manifests & Numpy Arrays
+retinal_oct_project/reports/dataset_manifest_raw.json
+retinal_oct_project/reports/clean_splits.csv
+retinal_oct_project/reports/clean_splits_224.csv
+retinal_oct_project/reports/**/*.npy
+
+# Temporary files
+temp_image.jpg
+*.tmp

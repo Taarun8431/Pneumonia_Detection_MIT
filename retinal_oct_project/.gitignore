@@ -1,0 +1,25 @@
+# Python & Bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Environments & Secrets
+.venv/
+venv/
+env/
+.env
+.DS_Store
+Thumbs.db
+
+# Pretrained Cache & Large Model Checkpoints (excluded for clean GitHub repo)
+.pretrained_cache/
+models/*.pt
+models/*.pth
+models/*.onnx
+
+# Large Raw/Cached Manifests & Prediction Arrays (regenerate via src.data.*)
+reports/dataset_manifest_raw.json
+reports/clean_splits.csv
+reports/clean_splits_224.csv
+reports/**/*.npy

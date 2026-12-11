@@ -1,0 +1,17 @@
+{
+  "run_name": "baseline_inception_v3",
+  "model_name": "inception_v3",
+  "optimal_temperature": 0.6967808604240417,
+  "val_before_calibration": {
+    "ece": 0.04927391913268487,
+    "mce": 0.2770649691422781,
+    "brier_score": 0.045724976820617644,
+    "nll": 0.1292913407087326
+  },
+  "val_after_calibration": {
+    "ece": 0.007325523242055509,
+    "mce": 0.3641735826219831,
+    "brier_score": 0.04410967379764896,
+    "nll": 0.0944681167602539
+  }
+}

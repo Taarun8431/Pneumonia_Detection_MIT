@@ -1,0 +1,133 @@
+{
+  "raw_total": 24000,
+  "dropped_label_conflict_images": 14,
+  "conflict_groups": [
+    [
+      [
+        "train",
+        "CNV",
+        "cnv_train_2520.jpg"
+      ],
+      [
+        "train",
+        "DRUSEN",
+        "drusen_train_2364.jpg"
+      ]
+    ],
+    [
+      [
+        "train",
+        "CNV",
+        "cnv_train_2796.jpg"
+      ],
+      [
+        "train",
+        "DRUSEN",
+        "drusen_train_2583.jpg"
+      ]
+    ],
+    [
+      [
+        "train",
+        "CNV",
+        "cnv_train_2798.jpg"
+      ],
+      [
+        "train",
+        "DRUSEN",
+        "drusen_train_2587.jpg"
+      ]
+    ],
+    [
+      [
+        "train",
+        "DRUSEN",
+        "drusen_train_1573.jpg"
+      ],
+      [
+        "train",
+        "NORMAL",
+        "normal_train_1600.jpg"
+      ]
+    ],
+    [
+      [
+        "train",
+        "DRUSEN",
+        "drusen_train_1787.jpg"
+      ],
+      [
+        "train",
+        "NORMAL",
+        "normal_train_1744.jpg"
+      ]
+    ],
+    [
+      [
+        "train",
+        "DRUSEN",
+        "drusen_train_2979.jpg"
+      ],
+      [
+        "val",
+        "CNV",
+        "cnv_val_1311.jpg"
+      ]
+    ],
+    [
+      [
+        "train",
+        "DRUSEN",
+        "drusen_train_3003.jpg"
+      ],
+      [
+        "val",
+        "CNV",
+        "cnv_val_1310.jpg"
+      ]
+    ]
+  ],
+  "dropped_duplicate_copies": 147,
+  "clean_total": 23839,
+  "clean_split_totals": {
+    "test": 2797,
+    "train": 18250,
+    "val": 2792
+  },
+  "clean_split_class_counts": {
+    "test": {
+      "AMD": 350,
+      "CNV": 350,
+      "CSR": 350,
+      "DME": 349,
+      "DR": 350,
+      "DRUSEN": 349,
+      "MH": 350,
+      "NORMAL": 349
+    },
+    "train": {
+      "AMD": 2300,
+      "CNV": 2257,
+      "CSR": 2300,
+      "DME": 2269,
+      "DR": 2300,
+      "DRUSEN": 2228,
+      "MH": 2300,
+      "NORMAL": 2296
+    },
+    "val": {
+      "AMD": 350,
+      "CNV": 347,
+      "CSR": 350,
+      "DME": 348,
+      "DR": 350,
+      "DRUSEN": 348,
+      "MH": 350,
+      "NORMAL": 349
+    }
+  },
+  "post_clean_unique_sha256": 23839,
+  "post_clean_unique_pixel_md5": 23839,
+  "post_clean_unique_dhash": 23839,
+  "manifest_csv": "c:\\Users\\Taaru\\OneDrive\\Desktop\\MIT\\retinal_oct_project\\reports\\clean_splits.csv"
+}

@@ -1,0 +1,248 @@
+{
+  "run_name": "proposed_calibrated_ensemble",
+  "model_name": "baseline_inception_v3+proposed_xception_cbam_clinical",
+  "temperature": 0.7025101780891418,
+  "member_temperatures": {
+    "baseline_inception_v3": 0.6967808604240417,
+    "proposed_xception_cbam_clinical": 0.7082394957542419
+  },
+  "test_samples": 2797,
+  "accuracy_with_95ci": {
+    "point": 0.9749731855559528,
+    "ci_low": 0.9688863067572399,
+    "ci_high": 0.9806936002860207
+  },
+  "macro_f1_with_95ci": {
+    "point": 0.9749305342114507,
+    "ci_low": 0.9688711635554613,
+    "ci_high": 0.9802789290139904
+  },
+  "metrics": {
+    "accuracy": 0.9749731855559528,
+    "macro_precision": 0.9750973072012716,
+    "macro_recall": 0.9749519033974621,
+    "macro_specificity": 0.9964253823208891,
+    "macro_f1": 0.9749305342114507,
+    "weighted_f1": 0.9749566956043358,
+    "cohen_kappa": 0.9713979602986919,
+    "mcc": 0.9714257752172126,
+    "macro_roc_auc_ovr": 0.9989424572715805,
+    "weighted_roc_auc_ovr": 0.9989436848540588,
+    "macro_pr_auc": 0.9937495041275566,
+    "confusion_matrix": [
+      [
+        350,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        327,
+        0,
+        5,
+        0,
+        18,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        350,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        7,
+        0,
+        332,
+        0,
+        2,
+        0,
+        8
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        350,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        6,
+        0,
+        2,
+        0,
+        326,
+        0,
+        15
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        350,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        4,
+        0,
+        3,
+        0,
+        342
+      ]
+    ],
+    "per_class": {
+      "AMD": {
+        "precision": 1.0,
+        "recall_sensitivity": 1.0,
+        "specificity": 1.0,
+        "f1_score": 1.0,
+        "support": 350,
+        "roc_auc_ovr": 1.0,
+        "pr_auc": 0.9999999999999999
+      },
+      "CNV": {
+        "precision": 0.961764705882353,
+        "recall_sensitivity": 0.9342857142857143,
+        "specificity": 0.9946873722926032,
+        "f1_score": 0.9478260869565217,
+        "support": 350,
+        "roc_auc_ovr": 0.9981458345495943,
+        "pr_auc": 0.98732792927296
+      },
+      "CSR": {
+        "precision": 1.0,
+        "recall_sensitivity": 1.0,
+        "specificity": 1.0,
+        "f1_score": 1.0,
+        "support": 350,
+        "roc_auc_ovr": 1.0,
+        "pr_auc": 0.9999999999999999
+      },
+      "DME": {
+        "precision": 0.967930029154519,
+        "recall_sensitivity": 0.9512893982808023,
+        "specificity": 0.9955065359477124,
+        "f1_score": 0.9595375722543352,
+        "support": 349,
+        "roc_auc_ovr": 0.9976496806936719,
+        "pr_auc": 0.9902648819844607
+      },
+      "DR": {
+        "precision": 1.0,
+        "recall_sensitivity": 1.0,
+        "specificity": 1.0,
+        "f1_score": 1.0,
+        "support": 350,
+        "roc_auc_ovr": 1.0,
+        "pr_auc": 0.9999999999999999
+      },
+      "DRUSEN": {
+        "precision": 0.9340974212034384,
+        "recall_sensitivity": 0.9340974212034384,
+        "specificity": 0.9906045751633987,
+        "f1_score": 0.9340974212034384,
+        "support": 349,
+        "roc_auc_ovr": 0.996804595763807,
+        "pr_auc": 0.982097394066618
+      },
+      "MH": {
+        "precision": 1.0,
+        "recall_sensitivity": 1.0,
+        "specificity": 1.0,
+        "f1_score": 1.0,
+        "support": 350,
+        "roc_auc_ovr": 1.0,
+        "pr_auc": 0.9999999999999999
+      },
+      "NORMAL": {
+        "precision": 0.936986301369863,
+        "recall_sensitivity": 0.9799426934097422,
+        "specificity": 0.9906045751633987,
+        "f1_score": 0.957983193277311,
+        "support": 349,
+        "roc_auc_ovr": 0.9989395471655711,
+        "pr_auc": 0.9903058276964143
+      }
+    }
+  },
+  "calibration_before": {
+    "ece": 0.008210618431158152,
+    "mce": 0.5780623555183411,
+    "brier_score": 0.0387082988484642,
+    "nll": 0.08282879739999771
+  },
+  "calibration_after": {
+    "ece": 0.008210618431158152,
+    "mce": 0.5780623555183411,
+    "brier_score": 0.0387082988484642,
+    "nll": 0.08282879739999771
+  },
+  "clinical_penalty": {
+    "total_penalty_points": 536,
+    "average_penalty_per_scan": 0.19163389345727566,
+    "tier_confusion_matrix": [
+      [
+        327,
+        5,
+        18,
+        0
+      ],
+      [
+        7,
+        332,
+        2,
+        8
+      ],
+      [
+        6,
+        2,
+        1726,
+        15
+      ],
+      [
+        0,
+        4,
+        3,
+        342
+      ]
+    ],
+    "tier_labels": [
+      "Urgent",
+      "Semi-Urgent",
+      "Routine",
+      "Observation"
+    ]
+  },
+  "mcnemar_vs_baseline": {
+    "n_model_a_only_correct": 27,
+    "n_model_b_only_correct": 19,
+    "discordant_pairs": 46,
+    "p_value": 0.3019956131896606,
+    "significant_at_0_05": false
+  },
+  "profiler": {
+    "p50_latency_ms": 0.0,
+    "peak_vram_mb": 0.0
+  }
+}
