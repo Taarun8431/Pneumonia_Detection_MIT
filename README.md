@@ -56,8 +56,6 @@ A modular, pure-PyTorch clinical medical imaging platform combining **Pulmonary 
 │   │   ├── evaluate.py, evaluate_3class.py, inference.py
 │   │   ├── reorganize_dataset.py, utils.py
 │   ├── models/                     # CXR DenseNet-121 weights (.pt)
-│   ├── industry_standard_tests.py  # FDA SaMD / ISO 25010 CXR validation suite
-│   ├── test_suite.py
 │   └── requirements.txt
 └── retinal_oct_project/
     ├── configs/default.yaml        # Hyperparameters, augmentation & triage matrix
@@ -119,12 +117,12 @@ python retinal_oct_project/tests/test_pipeline.py
 python retinal_oct_project/tests/test_industry_compliance.py
 ```
 
-### 4. Run Chest X-Ray Validation
+### 4. Run Chest X-Ray Evaluation & Inference
 ```powershell
 cd pneumonia_xray_project
 python src/inference.py
-python industry_standard_tests.py
-python test_suite.py
+python src/evaluate.py
+python src/evaluate_3class.py
 ```
 
 ---
