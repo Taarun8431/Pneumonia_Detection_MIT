@@ -10,11 +10,12 @@ def reorganize_dataset():
     - VIRAL_PNEUMONIA
     """
     
+    workspace_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     # Source directories
-    base_dir = r"c:\Users\Taaru\OneDrive\Desktop\MIT\MAHE DATASET\chest_xray"
+    base_dir = os.path.join(workspace_dir, "MAHE DATASET", "chest_xray")
     
     # New directory structure
-    new_base = r"c:\Users\Taaru\OneDrive\Desktop\MIT\MAHE DATASET\chest_xray_3class"
+    new_base = os.path.join(workspace_dir, "MAHE DATASET", "chest_xray_3class")
     
     for split in ['train', 'val', 'test']:
         print(f"\nProcessing {split} split...")

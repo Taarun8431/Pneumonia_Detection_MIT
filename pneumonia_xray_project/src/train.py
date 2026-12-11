@@ -10,10 +10,11 @@ import numpy as np
 from sklearn.metrics import recall_score, accuracy_score
 
 def train_model():
-    # Configuration
-    # DIRECTLY pointing to the user's existing dataset as requested for speed
-    TRAIN_DIR = r"c:\Users\Taaru\OneDrive\Desktop\MIT\MAHE DATASET\chest_xray\train"
-    VAL_DIR = r"c:\Users\Taaru\OneDrive\Desktop\MIT\MAHE DATASET\chest_xray\val"
+    import os
+    project_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    workspace_dir = os.path.dirname(project_dir)
+    TRAIN_DIR = os.path.join(workspace_dir, "MAHE DATASET", "chest_xray", "train")
+    VAL_DIR = os.path.join(workspace_dir, "MAHE DATASET", "chest_xray", "val")
     BATCH_SIZE = 16 # Conservative batch size to avoid OOM
     LEARNING_RATE = 1e-4
     NUM_EPOCHS = 5 # Short training for demonstration; user can increase
@@ -153,7 +154,9 @@ def train_model():
     print(f"Best Val Recall: {best_recall:.4f}")
     model.load_state_dict(best_model_wts)
     
-    save_path = r"c:\Users\Taaru\OneDrive\Desktop\MIT\pneumonia_xray_project\models\fine_tuned_pneumonia.pt"
+    models_dir = os.path.join(project_dir, "models")
+    os.makedirs(models_dir, exist_ok=True)
+    save_path = os.path.join(models_dir, "fine_tuned_pneumonia.pt")
     torch.save(model.state_dict(), save_path)
     print(f"Model saved to {save_path}")
 

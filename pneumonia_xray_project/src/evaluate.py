@@ -18,9 +18,8 @@ def evaluate_model():
     DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"Using device: {DEVICE}")
     
-    # Path to Test Data
-    # Adjusting path based on previously found structure
-    TEST_DIR = r"c:\Users\Taaru\OneDrive\Desktop\MIT\MAHE DATASET\chest_xray\test"
+    project_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    TEST_DIR = os.path.join(os.path.dirname(project_dir), "MAHE DATASET", "chest_xray", "test")
     
     if not os.path.exists(TEST_DIR):
         print(f"Error: Test directory not found at {TEST_DIR}")

@@ -1,5 +1,5 @@
 {
-  "dataset_root": "c:\\Users\\Taaru\\OneDrive\\Desktop\\MIT\\MAHE DATASET\\retinal_oct_c8\\raw\\RetinalOCT_Dataset\\RetinalOCT_Dataset",
+  "dataset_root": "MAHE DATASET\\retinal_oct_c8\\raw\\RetinalOCT_Dataset\\RetinalOCT_Dataset",
   "total_valid_images": 24000,
   "corrupt_images_count": 0,
   "corrupt_images": [],
@@ -67,44 +67,44 @@
   },
   "sample_filenames_per_class": {
     "AMD": [
-      "c:\\Users\\Taaru\\OneDrive\\Desktop\\MIT\\MAHE DATASET\\retinal_oct_c8\\raw\\RetinalOCT_Dataset\\RetinalOCT_Dataset\\test\\AMD\\amd_test_1001.jpg",
-      "c:\\Users\\Taaru\\OneDrive\\Desktop\\MIT\\MAHE DATASET\\retinal_oct_c8\\raw\\RetinalOCT_Dataset\\RetinalOCT_Dataset\\test\\AMD\\amd_test_1002.jpg",
-      "c:\\Users\\Taaru\\OneDrive\\Desktop\\MIT\\MAHE DATASET\\retinal_oct_c8\\raw\\RetinalOCT_Dataset\\RetinalOCT_Dataset\\test\\AMD\\amd_test_1003.jpg"
+      "MAHE DATASET\\retinal_oct_c8\\raw\\RetinalOCT_Dataset\\RetinalOCT_Dataset\\test\\AMD\\amd_test_1001.jpg",
+      "MAHE DATASET\\retinal_oct_c8\\raw\\RetinalOCT_Dataset\\RetinalOCT_Dataset\\test\\AMD\\amd_test_1002.jpg",
+      "MAHE DATASET\\retinal_oct_c8\\raw\\RetinalOCT_Dataset\\RetinalOCT_Dataset\\test\\AMD\\amd_test_1003.jpg"
     ],
     "CNV": [
-      "c:\\Users\\Taaru\\OneDrive\\Desktop\\MIT\\MAHE DATASET\\retinal_oct_c8\\raw\\RetinalOCT_Dataset\\RetinalOCT_Dataset\\test\\CNV\\cnv_test_1001.jpg",
-      "c:\\Users\\Taaru\\OneDrive\\Desktop\\MIT\\MAHE DATASET\\retinal_oct_c8\\raw\\RetinalOCT_Dataset\\RetinalOCT_Dataset\\test\\CNV\\cnv_test_1002.jpg",
-      "c:\\Users\\Taaru\\OneDrive\\Desktop\\MIT\\MAHE DATASET\\retinal_oct_c8\\raw\\RetinalOCT_Dataset\\RetinalOCT_Dataset\\test\\CNV\\cnv_test_1003.jpg"
+      "MAHE DATASET\\retinal_oct_c8\\raw\\RetinalOCT_Dataset\\RetinalOCT_Dataset\\test\\CNV\\cnv_test_1001.jpg",
+      "MAHE DATASET\\retinal_oct_c8\\raw\\RetinalOCT_Dataset\\RetinalOCT_Dataset\\test\\CNV\\cnv_test_1002.jpg",
+      "MAHE DATASET\\retinal_oct_c8\\raw\\RetinalOCT_Dataset\\RetinalOCT_Dataset\\test\\CNV\\cnv_test_1003.jpg"
     ],
     "CSR": [
-      "c:\\Users\\Taaru\\OneDrive\\Desktop\\MIT\\MAHE DATASET\\retinal_oct_c8\\raw\\RetinalOCT_Dataset\\RetinalOCT_Dataset\\test\\CSR\\csr_test_1001.jpg",
-      "c:\\Users\\Taaru\\OneDrive\\Desktop\\MIT\\MAHE DATASET\\retinal_oct_c8\\raw\\RetinalOCT_Dataset\\RetinalOCT_Dataset\\test\\CSR\\csr_test_1002.jpg",
-      "c:\\Users\\Taaru\\OneDrive\\Desktop\\MIT\\MAHE DATASET\\retinal_oct_c8\\raw\\RetinalOCT_Dataset\\RetinalOCT_Dataset\\test\\CSR\\csr_test_1003.jpg"
+      "MAHE DATASET\\retinal_oct_c8\\raw\\RetinalOCT_Dataset\\RetinalOCT_Dataset\\test\\CSR\\csr_test_1001.jpg",
+      "MAHE DATASET\\retinal_oct_c8\\raw\\RetinalOCT_Dataset\\RetinalOCT_Dataset\\test\\CSR\\csr_test_1002.jpg",
+      "MAHE DATASET\\retinal_oct_c8\\raw\\RetinalOCT_Dataset\\RetinalOCT_Dataset\\test\\CSR\\csr_test_1003.jpg"
     ],
     "DME": [
-      "c:\\Users\\Taaru\\OneDrive\\Desktop\\MIT\\MAHE DATASET\\retinal_oct_c8\\raw\\RetinalOCT_Dataset\\RetinalOCT_Dataset\\test\\DME\\dme_test_1001.jpg",
-      "c:\\Users\\Taaru\\OneDrive\\Desktop\\MIT\\MAHE DATASET\\retinal_oct_c8\\raw\\RetinalOCT_Dataset\\RetinalOCT_Dataset\\test\\DME\\dme_test_1002.jpg",
-      "c:\\Users\\Taaru\\OneDrive\\Desktop\\MIT\\MAHE DATASET\\retinal_oct_c8\\raw\\RetinalOCT_Dataset\\RetinalOCT_Dataset\\test\\DME\\dme_test_1003.jpg"
+      "MAHE DATASET\\retinal_oct_c8\\raw\\RetinalOCT_Dataset\\RetinalOCT_Dataset\\test\\DME\\dme_test_1001.jpg",
+      "MAHE DATASET\\retinal_oct_c8\\raw\\RetinalOCT_Dataset\\RetinalOCT_Dataset\\test\\DME\\dme_test_1002.jpg",
+      "MAHE DATASET\\retinal_oct_c8\\raw\\RetinalOCT_Dataset\\RetinalOCT_Dataset\\test\\DME\\dme_test_1003.jpg"
     ],
     "DR": [
-      "c:\\Users\\Taaru\\OneDrive\\Desktop\\MIT\\MAHE DATASET\\retinal_oct_c8\\raw\\RetinalOCT_Dataset\\RetinalOCT_Dataset\\test\\DR\\dr_test_1001.jpg",
-      "c:\\Users\\Taaru\\OneDrive\\Desktop\\MIT\\MAHE DATASET\\retinal_oct_c8\\raw\\RetinalOCT_Dataset\\RetinalOCT_Dataset\\test\\DR\\dr_test_1002.jpg",
-      "c:\\Users\\Taaru\\OneDrive\\Desktop\\MIT\\MAHE DATASET\\retinal_oct_c8\\raw\\RetinalOCT_Dataset\\RetinalOCT_Dataset\\test\\DR\\dr_test_1003.jpg"
+      "MAHE DATASET\\retinal_oct_c8\\raw\\RetinalOCT_Dataset\\RetinalOCT_Dataset\\test\\DR\\dr_test_1001.jpg",
+      "MAHE DATASET\\retinal_oct_c8\\raw\\RetinalOCT_Dataset\\RetinalOCT_Dataset\\test\\DR\\dr_test_1002.jpg",
+      "MAHE DATASET\\retinal_oct_c8\\raw\\RetinalOCT_Dataset\\RetinalOCT_Dataset\\test\\DR\\dr_test_1003.jpg"
     ],
     "DRUSEN": [
-      "c:\\Users\\Taaru\\OneDrive\\Desktop\\MIT\\MAHE DATASET\\retinal_oct_c8\\raw\\RetinalOCT_Dataset\\RetinalOCT_Dataset\\test\\DRUSEN\\drusen_test_1001.jpg",
-      "c:\\Users\\Taaru\\OneDrive\\Desktop\\MIT\\MAHE DATASET\\retinal_oct_c8\\raw\\RetinalOCT_Dataset\\RetinalOCT_Dataset\\test\\DRUSEN\\drusen_test_1002.jpg",
-      "c:\\Users\\Taaru\\OneDrive\\Desktop\\MIT\\MAHE DATASET\\retinal_oct_c8\\raw\\RetinalOCT_Dataset\\RetinalOCT_Dataset\\test\\DRUSEN\\drusen_test_1003.jpg"
+      "MAHE DATASET\\retinal_oct_c8\\raw\\RetinalOCT_Dataset\\RetinalOCT_Dataset\\test\\DRUSEN\\drusen_test_1001.jpg",
+      "MAHE DATASET\\retinal_oct_c8\\raw\\RetinalOCT_Dataset\\RetinalOCT_Dataset\\test\\DRUSEN\\drusen_test_1002.jpg",
+      "MAHE DATASET\\retinal_oct_c8\\raw\\RetinalOCT_Dataset\\RetinalOCT_Dataset\\test\\DRUSEN\\drusen_test_1003.jpg"
     ],
     "MH": [
-      "c:\\Users\\Taaru\\OneDrive\\Desktop\\MIT\\MAHE DATASET\\retinal_oct_c8\\raw\\RetinalOCT_Dataset\\RetinalOCT_Dataset\\test\\MH\\mh_test_1001.jpg",
-      "c:\\Users\\Taaru\\OneDrive\\Desktop\\MIT\\MAHE DATASET\\retinal_oct_c8\\raw\\RetinalOCT_Dataset\\RetinalOCT_Dataset\\test\\MH\\mh_test_1002.jpg",
-      "c:\\Users\\Taaru\\OneDrive\\Desktop\\MIT\\MAHE DATASET\\retinal_oct_c8\\raw\\RetinalOCT_Dataset\\RetinalOCT_Dataset\\test\\MH\\mh_test_1003.jpg"
+      "MAHE DATASET\\retinal_oct_c8\\raw\\RetinalOCT_Dataset\\RetinalOCT_Dataset\\test\\MH\\mh_test_1001.jpg",
+      "MAHE DATASET\\retinal_oct_c8\\raw\\RetinalOCT_Dataset\\RetinalOCT_Dataset\\test\\MH\\mh_test_1002.jpg",
+      "MAHE DATASET\\retinal_oct_c8\\raw\\RetinalOCT_Dataset\\RetinalOCT_Dataset\\test\\MH\\mh_test_1003.jpg"
     ],
     "NORMAL": [
-      "c:\\Users\\Taaru\\OneDrive\\Desktop\\MIT\\MAHE DATASET\\retinal_oct_c8\\raw\\RetinalOCT_Dataset\\RetinalOCT_Dataset\\test\\NORMAL\\normal_test_1001.jpg",
-      "c:\\Users\\Taaru\\OneDrive\\Desktop\\MIT\\MAHE DATASET\\retinal_oct_c8\\raw\\RetinalOCT_Dataset\\RetinalOCT_Dataset\\test\\NORMAL\\normal_test_1002.jpg",
-      "c:\\Users\\Taaru\\OneDrive\\Desktop\\MIT\\MAHE DATASET\\retinal_oct_c8\\raw\\RetinalOCT_Dataset\\RetinalOCT_Dataset\\test\\NORMAL\\normal_test_1003.jpg"
+      "MAHE DATASET\\retinal_oct_c8\\raw\\RetinalOCT_Dataset\\RetinalOCT_Dataset\\test\\NORMAL\\normal_test_1001.jpg",
+      "MAHE DATASET\\retinal_oct_c8\\raw\\RetinalOCT_Dataset\\RetinalOCT_Dataset\\test\\NORMAL\\normal_test_1002.jpg",
+      "MAHE DATASET\\retinal_oct_c8\\raw\\RetinalOCT_Dataset\\RetinalOCT_Dataset\\test\\NORMAL\\normal_test_1003.jpg"
     ]
   }
 }

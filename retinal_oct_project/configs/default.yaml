@@ -13,10 +13,10 @@ project:
     - NORMAL
 
 paths:
-  raw_dataset_dir: "c:/Users/Taaru/OneDrive/Desktop/MIT/MAHE DATASET/retinal_oct_c8/raw"
-  clean_dataset_dir: "c:/Users/Taaru/OneDrive/Desktop/MIT/MAHE DATASET/retinal_oct_c8/clean"
-  models_dir: "c:/Users/Taaru/OneDrive/Desktop/MIT/retinal_oct_project/models"
-  reports_dir: "c:/Users/Taaru/OneDrive/Desktop/MIT/retinal_oct_project/reports"
+  raw_dataset_dir: "../MAHE DATASET/retinal_oct_c8/raw"
+  clean_dataset_dir: "../MAHE DATASET/retinal_oct_c8/clean"
+  models_dir: "models"
+  reports_dir: "reports"
 
 data:
   image_size: 224

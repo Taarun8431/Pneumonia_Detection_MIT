@@ -73,10 +73,16 @@ class AppConfig:
     triage: TriageConfig
 
 
+def _resolve_path(raw_path: str, project_root: Path) -> Path:
+    p = Path(raw_path)
+    return p if p.is_absolute() else (project_root / p).resolve()
+
+
 def load_config(config_path: str | Path | None = None) -> AppConfig:
     """Load and validate YAML configuration into immutable dataclasses."""
+    project_root = Path(__file__).resolve().parents[2]
     if config_path is None:
-        config_path = Path(__file__).resolve().parents[2] / "configs" / "default.yaml"
+        config_path = project_root / "configs" / "default.yaml"
     else:
         config_path = Path(config_path)
 
@@ -86,10 +92,10 @@ def load_config(config_path: str | Path | None = None) -> AppConfig:
     return AppConfig(
         project=ProjectConfig(**raw["project"]),
         paths=PathsConfig(
-            raw_dataset_dir=Path(raw["paths"]["raw_dataset_dir"]),
-            clean_dataset_dir=Path(raw["paths"]["clean_dataset_dir"]),
-            models_dir=Path(raw["paths"]["models_dir"]),
-            reports_dir=Path(raw["paths"]["reports_dir"]),
+            raw_dataset_dir=_resolve_path(raw["paths"]["raw_dataset_dir"], project_root),
+            clean_dataset_dir=_resolve_path(raw["paths"]["clean_dataset_dir"], project_root),
+            models_dir=_resolve_path(raw["paths"]["models_dir"], project_root),
+            reports_dir=_resolve_path(raw["paths"]["reports_dir"], project_root),
         ),
         data=DataConfig(**raw["data"]),
         augmentation=AugmentationConfig(**raw["augmentation"]),

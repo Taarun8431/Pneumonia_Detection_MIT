@@ -14,9 +14,11 @@ def train_3class_model():
     - BACTERIAL_PNEUMONIA  
     - VIRAL_PNEUMONIA
     """
-    # Configuration
-    TRAIN_DIR = r"c:\Users\Taaru\OneDrive\Desktop\MIT\MAHE DATASET\chest_xray_3class\train"
-    VAL_DIR = r"c:\Users\Taaru\OneDrive\Desktop\MIT\MAHE DATASET\chest_xray_3class\test"  # Using test as validation
+    import os
+    project_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    workspace_dir = os.path.dirname(project_dir)
+    TRAIN_DIR = os.path.join(workspace_dir, "MAHE DATASET", "chest_xray_3class", "train")
+    VAL_DIR = os.path.join(workspace_dir, "MAHE DATASET", "chest_xray_3class", "test")  # Using test as validation
     BATCH_SIZE = 16 
     LEARNING_RATE = 1e-4
     NUM_EPOCHS = 5 
@@ -148,7 +150,9 @@ def train_3class_model():
     print(f"\nBest Val Recall: {best_recall:.4f}")
     model.load_state_dict(best_model_wts)
     
-    save_path = r"c:\Users\Taaru\OneDrive\Desktop\MIT\pneumonia_xray_project\models\fine_tuned_3class_pneumonia.pt"
+    models_dir = os.path.join(project_dir, "models")
+    os.makedirs(models_dir, exist_ok=True)
+    save_path = os.path.join(models_dir, "fine_tuned_3class_pneumonia.pt")
     torch.save(model.state_dict(), save_path)
     print(f"Model saved to {save_path}")
 

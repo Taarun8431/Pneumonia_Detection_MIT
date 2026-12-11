@@ -15,10 +15,8 @@ sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
 def get_3class_model():
     """Load the 3-class fine-tuned model"""
-    model_path = r"c:\Users\Taaru\OneDrive\Desktop\MIT\pneumonia_xray_project\models\fine_tuned_3class_pneumonia.pt"
-    if not os.path.exists(model_path):
-        # Also check relative path
-        model_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'models', 'fine_tuned_3class_pneumonia.pt')
+    project_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    model_path = os.path.join(project_dir, 'models', 'fine_tuned_3class_pneumonia.pt')
         
     if os.path.exists(model_path):
         print(f"Loading 3-class model from {model_path}")
@@ -46,7 +44,8 @@ def evaluate_3class_model():
     print(f"Using device: {DEVICE}")
     
     # Path to Test Data
-    TEST_DIR = r"c:\Users\Taaru\OneDrive\Desktop\MIT\MAHE DATASET\chest_xray_3class\test"
+    project_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    TEST_DIR = os.path.join(os.path.dirname(project_dir), "MAHE DATASET", "chest_xray_3class", "test")
     
     if not os.path.exists(TEST_DIR):
         print(f"Error: Test directory not found at {TEST_DIR}")
