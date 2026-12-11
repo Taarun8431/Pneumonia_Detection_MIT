@@ -17,7 +17,7 @@ This project implements a PyTorch clinical screening and radiographic severity s
 - **ROC-AUC:** **`0.9456`** | **PR-AUC:** **`0.9571`** | **F2-Score:** **`0.9157`**
 - **Inference Speed (GTX 1650):** `21.65 ms` median (`44.3 FPS`)
 
-Full metrics, 8-condition stress tests, and plots are in [FINAL_TESTING_PRESENTATION_REPORT.md](FINAL_TESTING_PRESENTATION_REPORT.md) and `test_reports/`.
+Full metrics and 8-condition stress tests are documented in [FINAL_TESTING_PRESENTATION_REPORT.md](FINAL_TESTING_PRESENTATION_REPORT.md) (plots are generated locally into `test_reports/` when running `industry_standard_tests.py`).
 
 ## Project Structure
 
@@ -38,7 +38,6 @@ pneumonia_xray_project/
 │   ├── evaluate_3class.py     # 3-class test evaluation
 │   ├── reorganize_dataset.py  # Builds 3-class split from filename tags
 │   └── utils.py               # Model loading and [-1024, 1024] preprocessing
-├── test_reports/              # Confusion matrix, ROC/PR, stress & latency plots
 ├── industry_standard_tests.py # FDA SaMD / ISO-IEC 25010 / GMLP test suite
 ├── test_suite.py              # Unit & integration test suite
 └── requirements.txt

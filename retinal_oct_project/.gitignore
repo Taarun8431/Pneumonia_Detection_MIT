@@ -18,6 +18,11 @@ models/*.pt
 models/*.pth
 models/*.onnx
 
+# Generated Images & Plot Artifacts (regenerate via src.evaluation.benchmark)
+*.png
+*.jpg
+*.jpeg
+
 # Large Raw/Cached Manifests & Prediction Arrays (regenerate via src.data.*)
 reports/dataset_manifest_raw.json
 reports/clean_splits.csv

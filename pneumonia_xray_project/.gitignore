@@ -16,5 +16,12 @@ models/*.keras
 temp_image.jpg
 !models/.gitkeep
 
+# Generated Images, Plots & PDFs
+*.png
+*.jpg
+*.jpeg
+*.pdf
+test_reports/
+
 # Project specific
 .DS_Store

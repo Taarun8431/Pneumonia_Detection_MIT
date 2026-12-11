@@ -56,7 +56,6 @@ A modular, pure-PyTorch clinical medical imaging platform combining **Pulmonary 
 │   │   ├── evaluate.py, evaluate_3class.py, inference.py
 │   │   ├── reorganize_dataset.py, utils.py
 │   ├── models/                     # CXR DenseNet-121 weights (.pt)
-│   ├── test_reports/               # CXR validation plots
 │   ├── industry_standard_tests.py  # FDA SaMD / ISO 25010 CXR validation suite
 │   ├── test_suite.py
 │   └── requirements.txt
@@ -64,7 +63,7 @@ A modular, pure-PyTorch clinical medical imaging platform combining **Pulmonary 
     ├── configs/default.yaml        # Hyperparameters, augmentation & triage matrix
     ├── docs/ARCHITECTURE_SPEC.md   # Technical & experimental design spec
     ├── models/                     # Calibration metadata JSONs (weights excluded from git)
-    ├── reports/                    # Audit JSONs, conference tables & benchmark plots
+    ├── reports/                    # Audit JSONs, conference tables & benchmark reports
     ├── src/
     │   ├── core/                   # Config loader & deterministic seeding
     │   ├── data/                   # Forensic audit, deduplication, 224px cache & Dataset

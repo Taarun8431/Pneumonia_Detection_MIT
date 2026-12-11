@@ -32,6 +32,13 @@ retinal_oct_project/reports/clean_splits.csv
 retinal_oct_project/reports/clean_splits_224.csv
 retinal_oct_project/reports/**/*.npy
 
+# Generated Images, Reports Plots & PDFs
+*.png
+*.jpg
+*.jpeg
+*.pdf
+pneumonia_xray_project/test_reports/
+
 # Temporary & personal documents
 MASTER_PROJECT_DOSSIER_LUNG_AND_RETINA.md
 temp_image.jpg
