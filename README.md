@@ -20,54 +20,65 @@ Standard ImageNet-pretrained models (like those in `torchvision`) are trained on
 
 ```
 pneumonia_xray_project/
-├── datasets/                 # Dataset directory
+├── datasets/                 # Sample test images
 │   ├── train/
 │   │   ├── NORMAL/
 │   │   └── PNEUMONIA/
 │   └── test/
 │       ├── NORMAL/
 │       └── PNEUMONIA/
-├── models/                   # Directory for saving/loading models if needed
+├── models/                   # Fine-tuned model weights (.pt files)
+│   ├── fine_tuned_pneumonia.pt
+│   └── fine_tuned_3class_pneumonia.pt
 ├── src/
-│   ├── inference.py          # Script to run prediction on a single image
-│   ├── gradcam.py            # Script to generate Grad-CAM heatmaps
-│   └── utils.py              # Helper functions for processing
+│   ├── app.py                # Streamlit Web User Interface with Staging Dashboard
+│   ├── inference.py          # CLI prediction on test image (with Staging & RSS)
+│   ├── staging.py            # 6-Zone Anatomical Staging & Brixia Severity Engine
+│   ├── gradcam.py            # Grad-CAM heatmap visualization
+│   ├── evaluate.py           # Evaluation script for binary classification
+│   ├── evaluate_3class.py    # Evaluation script for 3-class classification
+│   ├── train.py              # Fine-tuning script (Binary: Normal vs Pneumonia)
+│   ├── train_3class.py       # Fine-tuning script (Bacterial, Viral, Normal)
+│   ├── reorganize_dataset.py # Script to organize bacterial vs viral splits
+│   └── utils.py              # Model loading and image preprocessing
 ├── requirements.txt          # Python dependencies
-└── README.md                 # This documentation
+├── PROJECT_REPORT.md         # Comprehensive project technical report
+├── System_Design_Document.pdf# Publication-quality system design specification
+└── README.md                 # Project documentation
 ```
 
 ## Setup
 
 1. **Install Dependencies**:
-   Ensure you have Python 3.10 and run:
    ```bash
    pip install -r requirements.txt
    ```
 
-2. **Prepare Data**:
-   Place your X-ray images in `datasets/test/NORMAL/` or `datasets/test/PNEUMONIA/`.
+2. **Run Streamlit Web Application**:
+   Launch the interactive browser UI for diagnosis and Grad-CAM visualization:
+   ```bash
+   streamlit run src/app.py
+   ```
 
-## Running Inference
+3. **CLI Inference**:
+   To detect pneumonia on a sample test scan:
+   ```bash
+   python src/inference.py
+   ```
 
-To detect pneumonia in an image:
+4. **Grad-CAM Visual Explainability**:
+   To generate explainable AI attention heatmaps and overlay scans:
+   ```bash
+   python src/gradcam.py
+   ```
+   *Generates `gradcam_original.png`, `gradcam_overlay.png`, and `gradcam_result.png`.*
 
-```bash
-python src/inference.py
-```
-*Note: The script will automatically pick an image from the `datasets/test/` directory.*
-
-## Visualizing Results (Grad-CAM)
-
-To see *why* the model predicted Pneumonia (visual interpretability):
-
-```bash
-python src/gradcam.py
-```
-This will:
-1. Load the model and image.
-2. Compute the gradients of the "Pneumonia" class with respect to the last convolutional layer.
-3. Generate a heatmap highlighting the regions of interest (e.g., lung opacities).
-4. Save the result as `gradcam_result.png`.
+5. **Model Evaluation**:
+   Evaluate binary and 3-class models on the complete test dataset:
+   ```bash
+   python src/evaluate.py
+   python src/evaluate_3class.py
+   ```
 
 ## Constraints & Design Decisions
 

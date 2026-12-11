@@ -67,7 +67,7 @@ class GradCAM:
         heatmap = F.relu(heatmap, inplace=False)
         
         # Normalize heatmap
-        heatmap = heatmap.numpy()
+        heatmap = heatmap.cpu().numpy()
         heatmap = (heatmap - np.min(heatmap)) / (np.max(heatmap) - np.min(heatmap) + 1e-8)
         
         # Thresholding: Remove weak activations to reduce noise, "blob" style
@@ -156,9 +156,8 @@ def run_gradcam():
     plt.imsave(overlay_path, superimposed_img)
     print(f"Overlay image saved to {overlay_path}")
     
-    # Optional: Still show the plot for immediate feedback if running in IDE
-    # Visualization
-    plt.figure(figsize=(10, 5))
+    # Visualization and save combined result
+    fig = plt.figure(figsize=(10, 5))
     plt.subplot(1, 2, 1)
     plt.imshow(original_img, cmap='gray')
     plt.title('Original')
@@ -168,7 +167,15 @@ def run_gradcam():
     plt.imshow(superimposed_img)
     plt.title('Overlay')
     plt.axis('off')
-    plt.show()
+    
+    result_path = "gradcam_result.png"
+    plt.savefig(result_path, bbox_inches='tight', dpi=150)
+    print(f"Combined Grad-CAM visualization saved to {result_path}")
+    
+    # Only show if in an interactive environment with display
+    if sys.stdout.isatty() and os.environ.get('DISPLAY') or os.name == 'nt' and hasattr(sys, 'ps1'):
+        plt.show()
+    plt.close(fig)
 
 if __name__ == "__main__":
     run_gradcam()

@@ -5,3 +5,8 @@ opencv-python
 matplotlib
 scikit-image
 numpy
+scikit-learn
+seaborn
+streamlit
+Pillow
+pandas

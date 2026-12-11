@@ -56,7 +56,13 @@ def train_3class_model():
     print(f"Number of classes: {len(class_names)}")
     
     print("Loading pretrained DenseNet from torchxrayvision...")
-    model = xrv.models.DenseNet(weights="densenet121-res224-all")
+    import os
+    current_dir = os.path.dirname(os.path.abspath(__file__))
+    local_cache = os.path.join(os.path.dirname(current_dir), '.torchxrayvision', 'models_data')
+    if not os.path.exists(local_cache):
+        local_cache = os.path.join(os.path.dirname(os.path.dirname(current_dir)), '.torchxrayvision', 'models_data')
+    cache_dir = local_cache if os.path.exists(local_cache) else None
+    model = xrv.models.DenseNet(weights="densenet121-res224-all", cache_dir=cache_dir)
     
     # Disable op_threshs to avoid shape mismatches
     model.op_threshs = None 

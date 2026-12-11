@@ -14,34 +14,32 @@ def get_model():
     import os
     
     print("Loading model...")
-    model = xrv.models.DenseNet(weights="densenet121-res224-all")
-    
-    # Check for fine-tuned weights
-    # Navigate relative to this file: ../models/fine_tuned_pneumonia.pt
     current_dir = os.path.dirname(os.path.abspath(__file__))
     model_path = os.path.join(os.path.dirname(current_dir), 'models', 'fine_tuned_pneumonia.pt')
     
+    # Check for local cache directory
+    local_cache = os.path.join(os.path.dirname(current_dir), '.torchxrayvision', 'models_data')
+    if not os.path.exists(local_cache):
+        local_cache = os.path.join(os.path.dirname(os.path.dirname(current_dir)), '.torchxrayvision', 'models_data')
+    cache_dir = local_cache if os.path.exists(local_cache) else None
+    
     if os.path.exists(model_path):
         print(f"Found fine-tuned model at {model_path}. Loading...")
-        model.op_threshs = None # Disable old checks
-        
-        # Recreate the classifier head as in training
-        num_ftrs = model.classifier.in_features
-        model.classifier = nn.Linear(num_ftrs, 2)
-        model.pathologies = ["Normal", "Pneumonia"]
-        
         try:
+            model = xrv.models.DenseNet(weights=None)
+            model.op_threshs = None
+            num_ftrs = model.classifier.in_features
+            model.classifier = nn.Linear(num_ftrs, 2)
+            model.pathologies = ["Normal", "Pneumonia"]
             state_dict = torch.load(model_path, map_location="cpu")
             model.load_state_dict(state_dict)
             print("Fine-tuned weights loaded successfully.")
         except Exception as e:
             print(f"Failed to load fine-tuned weights: {e}. Using default.")
-            # Reset classifier if load failed? Or keep binary? 
-            # If load failed, the random binary head is useless. Revert.
-            model = xrv.models.DenseNet(weights="densenet121-res224-all")
-            
+            model = xrv.models.DenseNet(weights="densenet121-res224-all", cache_dir=cache_dir)
     else:
         print("Using standard pretrained weights (No fine-tuning found).")
+        model = xrv.models.DenseNet(weights="densenet121-res224-all", cache_dir=cache_dir)
         
     model.eval()
     return model

@@ -15,21 +15,29 @@ sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
 def get_3class_model():
     """Load the 3-class fine-tuned model"""
-    model = xrv.models.DenseNet(weights="densenet121-res224-all")
-    model.op_threshs = None
-    
-    # Replace classifier for 3 classes
-    num_ftrs = model.classifier.in_features
-    model.classifier = nn.Linear(num_ftrs, 3)
-    model.pathologies = ["BACTERIAL_PNEUMONIA", "NORMAL", "VIRAL_PNEUMONIA"]
-    
-    # Load fine-tuned weights
     model_path = r"c:\Users\Taaru\OneDrive\Desktop\MIT\pneumonia_xray_project\models\fine_tuned_3class_pneumonia.pt"
+    if not os.path.exists(model_path):
+        # Also check relative path
+        model_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'models', 'fine_tuned_3class_pneumonia.pt')
+        
     if os.path.exists(model_path):
         print(f"Loading 3-class model from {model_path}")
+        model = xrv.models.DenseNet(weights=None)
+        model.op_threshs = None
+        num_ftrs = model.classifier.in_features
+        model.classifier = nn.Linear(num_ftrs, 3)
+        model.pathologies = ["BACTERIAL_PNEUMONIA", "NORMAL", "VIRAL_PNEUMONIA"]
         model.load_state_dict(torch.load(model_path, map_location='cpu'))
     else:
-        print(f"Warning: 3-class model not found at {model_path}")
+        print(f"Warning: 3-class model not found at {model_path}, loading base DenseNet")
+        current_dir = os.path.dirname(os.path.abspath(__file__))
+        local_cache = os.path.join(os.path.dirname(current_dir), '.torchxrayvision', 'models_data')
+        cache_dir = local_cache if os.path.exists(local_cache) else None
+        model = xrv.models.DenseNet(weights="densenet121-res224-all", cache_dir=cache_dir)
+        model.op_threshs = None
+        num_ftrs = model.classifier.in_features
+        model.classifier = nn.Linear(num_ftrs, 3)
+        model.pathologies = ["BACTERIAL_PNEUMONIA", "NORMAL", "VIRAL_PNEUMONIA"]
     
     return model
 

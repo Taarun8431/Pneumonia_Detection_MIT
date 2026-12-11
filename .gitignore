@@ -12,6 +12,8 @@ env/
 datasets/
 models/*.h5
 models/*.keras
+.torchxrayvision/
+temp_image.jpg
 !models/.gitkeep
 
 # Project specific
