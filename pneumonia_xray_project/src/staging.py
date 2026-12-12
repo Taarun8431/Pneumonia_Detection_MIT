@@ -213,8 +213,9 @@ def analyze_pneumonia_stage(model, image_path, p_pneumonia=None, gradcam_func=No
 
     # Generate GradCAM heatmap
     target_layer = model.features
+    device = next(model.parameters()).device
     with GradCAM(model, target_layer) as gradcam:
-        tensor_cuda = img_tensor.clone().requires_grad_(True)
+        tensor_cuda = img_tensor.to(device).clone().requires_grad_(True)
         heatmap = gradcam(tensor_cuda, class_idx=1)
 
     heatmap_resized = cv2.resize(heatmap, (224, 224))

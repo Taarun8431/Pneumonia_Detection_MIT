@@ -25,7 +25,7 @@ def get_3class_model():
         num_ftrs = model.classifier.in_features
         model.classifier = nn.Linear(num_ftrs, 3)
         model.pathologies = ["BACTERIAL_PNEUMONIA", "NORMAL", "VIRAL_PNEUMONIA"]
-        model.load_state_dict(torch.load(model_path, map_location='cpu'))
+        model.load_state_dict(torch.load(model_path, map_location='cpu', weights_only=True))
     else:
         print(f"Warning: 3-class model not found at {model_path}, loading base DenseNet")
         current_dir = os.path.dirname(os.path.abspath(__file__))

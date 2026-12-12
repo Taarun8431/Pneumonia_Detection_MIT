@@ -31,7 +31,7 @@ def get_model():
             num_ftrs = model.classifier.in_features
             model.classifier = nn.Linear(num_ftrs, 2)
             model.pathologies = ["Normal", "Pneumonia"]
-            state_dict = torch.load(model_path, map_location="cpu")
+            state_dict = torch.load(model_path, map_location="cpu", weights_only=True)
             model.load_state_dict(state_dict)
             print("Fine-tuned weights loaded successfully.")
         except Exception as e:
