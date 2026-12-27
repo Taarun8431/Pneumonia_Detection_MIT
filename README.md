@@ -124,8 +124,21 @@ python src/inference.py
 python src/evaluate.py
 python src/evaluate_3class.py
 ```
+## Repository Structure
 
----
+| Directory / File | Description |
+|------------------|-------------|
+| `.streamlit/` | Streamlit application configuration |
+| `pneumonia_xray_project/` | Chest X-ray pneumonia detection and severity assessment |
+| `retinal_oct_project/` | Retinal OCT disease classification and analysis |
+| `.gitignore` | Files and directories excluded from version control |
+| `README.md` | Project overview and documentation |
+
+## Quick Navigation
+
+- [Chest X-Ray Module](./pneumonia_xray_project/)
+- [Retinal OCT Module](./retinal_oct_project/)
+- [Streamlit Configuration](./.streamlit/)
 
 ## Clinical Disclaimer
 This software is intended strictly for research and clinical decision-support prototyping. It is not an autonomous medical device and must not replace board-certified clinical evaluation.
