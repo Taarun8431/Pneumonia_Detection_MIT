@@ -12,9 +12,8 @@ env/
 .DS_Store
 Thumbs.db
 
-# Pretrained Cache & Large Model Checkpoints (excluded for clean GitHub repo)
+# Pretrained Cache & Non-PyTorch Checkpoints (trained .pt weights included for turnkey inference)
 .pretrained_cache/
-models/*.pt
 models/*.pth
 models/*.onnx
 

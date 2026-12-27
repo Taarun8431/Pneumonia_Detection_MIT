@@ -1,6 +1,21 @@
 # RetinalVision-Calibrated: Explainable & Clinically Triage-Aware Retinal OCT Classification
 
-A modular, pure-PyTorch platform for **8-class Retinal OCT disease classification** (`AMD`, `CNV`, `CSR`, `DME`, `DR`, `DRUSEN`, `MH`, `NORMAL`), post-hoc **Temperature Scaling calibration**, **4-tier clinical referral triage**, **quantitative XAI faithfulness** (Grad-CAM, Occlusion Sensitivity, LIME with Deletion/Insertion AUC), and **FDA SaMD / ISO-IEC 25010 / GMLP** validation.
+A turnkey, modular pure-PyTorch platform for **8-class Retinal OCT disease classification** (`AMD`, `CNV`, `CSR`, `DME`, `DR`, `DRUSEN`, `MH`, `NORMAL`), post-hoc **Temperature Scaling calibration**, **4-tier clinical referral triage**, **quantitative XAI faithfulness** (Grad-CAM, Occlusion Sensitivity, LIME with Deletion/Insertion AUC), and **FDA SaMD / ISO-IEC 25010 / GMLP** validation.
+
+> **No Training Required:** All 3 trained OCT checkpoints (`baseline_inception_v3.pt`, `baseline_xception.pt`, `proposed_xception_cbam_clinical.pt`) and their `_calibration.json` parameters are bundled directly under `models/`.
+
+## Quick Start (Pre-Trained Inference & Triage UI)
+
+```powershell
+# From retinal_oct_project/
+pip install -r requirements.txt
+streamlit run src/ui/oct_dashboard.py
+
+# Verify unit, compliance & deployment tests
+python tests/test_pipeline.py
+python tests/test_industry_compliance.py
+python tests/test_dashboard_deployment.py
+```
 
 ## Key Benchmark Results (`N = 2,797` Deduplicated Test Set)
 
@@ -18,7 +33,7 @@ A modular, pure-PyTorch platform for **8-class Retinal OCT disease classificatio
 - System architecture, mathematical design & experimental protocol: [docs/ARCHITECTURE_SPEC.md](docs/ARCHITECTURE_SPEC.md)
 - Detailed benchmark results & stress tests: [reports/CONFERENCE_RESULTS_SUMMARY.md](reports/CONFERENCE_RESULTS_SUMMARY.md)
 
-## Quick Workflow
+## Optional: Reproduce Training & Benchmarking from Raw Dataset
 ```powershell
 $env:PYTHONPATH="."
 
@@ -32,12 +47,7 @@ python -m src.training.trainer --model inception_v3 --run-name baseline_inceptio
 python -m src.training.trainer --model xception --run-name baseline_xception --aug-mode both --no-cost-sensitive --epochs 6 --patience 4
 python -m src.training.trainer --model xception_cbam --run-name proposed_xception_cbam_clinical --aug-mode both --epochs 6 --patience 4
 
-# 3. Benchmark, ensemble & verify tests
+# 3. Benchmark & ensemble summary
 python -m src.evaluation.benchmark --run-name proposed_xception_cbam_clinical --baseline-run baseline_xception
 python -m src.evaluation.ensemble_benchmark
-python tests/test_pipeline.py
-python tests/test_industry_compliance.py
-
-# 4. Launch standalone UI
-streamlit run src/ui/oct_dashboard.py
 ```
